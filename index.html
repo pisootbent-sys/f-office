@@ -692,44 +692,70 @@
 
       main.container > .group:first-child, main.container > .admin-panel:first-child, main.container > .cards-grid:first-child { margin-top: 18px; }
       .group { scroll-margin-top: calc(var(--bar-h) + 74px); }
-      .section-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 12px; align-items: center; }
-      .section-head h2 { font-size: 18px; }
-      .section-count {
-        background: var(--gold-100); color: var(--gold-600); border: 1px solid #e6d9ae;
-        padding: 1px 11px; border-radius: 999px; font-size: 13px;
+      .section-head {
+        flex-wrap: nowrap; align-items: center; gap: 10px;
+        border-bottom: 0; padding: 0 4px; margin-bottom: 10px;
       }
+      .section-head h2 { font-size: 17px; flex: 1; min-width: 0; line-height: 1.3; gap: 8px; }
+      .section-head h2::before { width: 4px; height: 20px; flex: none; }
+      .section-meta { flex: none; }
+      .section-count { background: none; border: 0; padding: 0; color: var(--muted); font-size: 13.5px; }
+      .group + .group { margin-top: 26px; }
 
-      /* การ์ดเป็นไทล์แบบหน้าจอแอป */
-      .cards-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-      .link-card {
-        border: 0; border-radius: 18px;
-        box-shadow: 0 2px 12px rgba(12,26,61,.09);
+      /* รายการแบบกลุ่ม (inset list) เรียงเต็มความกว้าง */
+      .cards-grid {
+        display: block;
+        background: #fff; border-radius: 16px; overflow: hidden;
+        box-shadow: 0 2px 12px rgba(12,26,61,.08);
       }
-      .link-card::before, .link-card::after { display: none; }
-      .link-card:hover { transform: none; box-shadow: 0 2px 12px rgba(12,26,61,.09); }
-      .link-card:active { transform: scale(.965); }
-      .card-link {
+      .link-card {
         position: relative;
-        flex-direction: column; align-items: flex-start; justify-content: flex-start;
-        gap: 12px; padding: 16px 14px 14px; min-height: 128px;
+        border: 0; border-radius: 0; box-shadow: none; background: transparent;
+        overflow: visible;
+      }
+      .link-card::after { display: none; }
+      .link-card::before { display: none; }
+      .link-card + .link-card::before {          /* เส้นคั่นบางๆ เริ่มหลังไอคอน */
+        display: block; content: '';
+        position: absolute; left: 70px; right: 0; top: 0; bottom: auto; width: auto; height: 1px;
+        background: #e9edf4;
+      }
+      .link-card:hover { transform: none; box-shadow: none; }
+      .link-card:active { transform: none; background: #f5f7fb; }
+      .card-link {
+        flex-direction: row; align-items: center; justify-content: flex-start;
+        gap: 14px; padding: 12px 16px 12px 14px; min-height: 66px;
       }
       .card-ico {
-        display: grid; place-items: center;
-        width: 46px; height: 46px; border-radius: 14px;
+        display: grid; place-items: center; flex: none;
+        width: 42px; height: 42px; border-radius: 12px;
         background: linear-gradient(135deg, #1d3d82, #0f2251);
         color: var(--gold-300);
         box-shadow: inset 0 0 0 1px rgba(200,164,77,.5);
       }
-      .card-ico svg { width: 24px; height: 24px; }
-      .card-title { font-size: 15.5px; line-height: 1.35; min-height: 0; padding: 0; }
+      .card-ico svg { width: 22px; height: 22px; }
+      .card-title { flex: 1; min-width: 0; padding: 0; min-height: 0; font-size: 16px; line-height: 1.35; }
       .card-go {
-        position: absolute; top: 14px; right: 12px;
-        width: 26px; height: 26px; border: 0; background: transparent; box-shadow: none;
+        position: static; flex: none; width: 14px; height: 20px;
+        display: grid; place-items: center;
+        border: 0; background: none; box-shadow: none;
       }
-      .link-card:hover .card-go { background: transparent; box-shadow: none; }
-      .card-extra { padding: 0 14px 14px; margin-top: -2px; }
-      .card-admin-actions button { padding: 11px 4px; font-size: 13.5px; gap: 4px; }
-      .group-empty { grid-column: 1 / -1; }
+      .card-go svg { display: none; }
+      .card-go::before {                         /* ลูกศรเล็กชี้ขวาแบบแอป */
+        content: ''; width: 8px; height: 8px;
+        border-right: 2px solid #b9a46a; border-top: 2px solid #b9a46a;
+        transform: rotate(45deg);
+      }
+      .link-card:hover .card-go { background: none; box-shadow: none; }
+      .card-extra { padding: 0 16px 12px 70px; margin-top: -4px; gap: 6px; }
+      .extra-link {
+        max-width: 100%; align-items: flex-start;
+        font-size: 13px; line-height: 1.4; padding: 3px 9px; border-radius: 8px;
+      }
+      .extra-link svg { margin-top: 4px; flex: none; }
+      .card-admin-actions { border-top: 1px solid #e9edf4; background: #fafbfd; }
+      .card-admin-actions button { padding: 10px 6px; font-size: 14px; gap: 5px; }
+      .group-empty { border: 0; border-radius: 0; background: transparent; padding: 18px 14px; }
 
       /* แถบเมนูล่าง */
       .tabbar { background: rgba(12,26,61,.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
@@ -914,6 +940,7 @@
     clip:     CI('<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="m9.5 14 2 2 3.5-4"/>'),
     user:     CI('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/>'),
     chart:    CI('<path d="M5 20V11M12 20V4M19 20v-6"/><path d="M3 20h18"/>'),
+    wallet:   CI('<path d="M4 7a2 2 0 0 1 2-2h11v3"/><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M16 13h2"/>'),
     file:     CI('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),
     grid:     CI('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>')
   };
@@ -923,7 +950,8 @@
     ['barcode',  ['บาร์โค้ด', 'รหัส']],
     ['calendar', ['วันลา', 'ประชุม', 'ปฏิทิน']],
     ['car',      ['รถยนต์', 'รถ']],
-    ['book',     ['ห้องสมุด', 'หนังสือเรียน']],
+    ['wallet',   ['เบิกจ่าย', 'งบประมาณ', 'การเงิน', 'e-budget', 'ebudget']],
+    ['book',     ['ห้องสมุด', 'หนังสือเรียน', 'บ้านหนังสือ', 'e-book', 'ebook', 'อ่าน']],
     ['check',    ['เช็ค', 'ตรวจ', 'ใบประกอบ', 'หมดอายุ']],
     ['clip',     ['ทดสอบ', 'แบบสอบถาม', 'แบบประเมิน', 'n-net']],
     ['user',     ['พัฒนาตนเอง', 'บุคลากร']],
