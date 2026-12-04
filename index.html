@@ -633,6 +633,109 @@
     }
 
     @keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+/* ─── โหมดแอปบนมือถือ ─── */
+    html { -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
+    button, a { touch-action: manipulation; }
+    .card-ico, .chips, .refresh-btn, .brand-sub { display: none; }
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .splash-logo {
+      width: 88px; height: 88px; border-radius: 50%; object-fit: cover;
+      background: #fff; border: 3px solid var(--gold-500);
+      box-shadow: 0 0 0 7px rgba(200,164,77,.16), 0 10px 30px rgba(0,0,0,.35);
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 768px) {
+      :root { --bar-h: 58px; }
+      body { background: var(--paper); }
+      .hero { display: none; }
+
+      /* แถบบนแบบแอป */
+      .flag-strip { height: 3px; }
+      .topbar-inner { min-height: var(--bar-h); gap: 10px; }
+      .brand { flex: 1; gap: 10px; }
+      .brand-text { line-height: 1.25; }
+      .brand-name { font-size: 17px; font-weight: 700; }
+      .brand-sub {
+        display: block; font-size: 12px; color: var(--gold-300);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .emblem { width: 40px; height: 40px; }
+      .refresh-btn {
+        display: grid; place-items: center; flex: none;
+        width: 40px; height: 40px; border-radius: 50%;
+        border: 1px solid rgba(200,164,77,.5);
+        background: rgba(200,164,77,.08); color: var(--gold-300); cursor: pointer;
+      }
+      .refresh-btn:active { background: rgba(200,164,77,.28); }
+      .refresh-btn.spin svg { animation: spin .8s linear infinite; }
+
+      main.container { padding-top: 0; }
+
+      /* แถบหัวข้อแบบแท็บเลื่อนได้ */
+      .chips {
+        display: flex; gap: 8px; overflow-x: auto;
+        position: sticky; top: calc(var(--bar-h) + 3px + env(safe-area-inset-top, 0px)); z-index: 50;
+        margin: 0 -16px 16px; padding: 10px 16px;
+        background: rgba(243,245,249,.95);
+        -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+        border-bottom: 1px solid #e3dcc6;
+        scrollbar-width: none;
+      }
+      .chips::-webkit-scrollbar { display: none; }
+      .chip {
+        flex: none; padding: 8px 16px; border-radius: 999px;
+        border: 1px solid var(--line); background: #fff; color: var(--navy-800);
+        font-size: 14.5px; font-weight: 500; white-space: nowrap; cursor: pointer;
+      }
+      .chip.is-active { background: var(--navy-800); border-color: var(--navy-800); color: var(--gold-300); font-weight: 600; }
+
+      main.container > .group:first-child, main.container > .admin-panel:first-child, main.container > .cards-grid:first-child { margin-top: 18px; }
+      .group { scroll-margin-top: calc(var(--bar-h) + 74px); }
+      .section-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 12px; align-items: center; }
+      .section-head h2 { font-size: 18px; }
+      .section-count {
+        background: var(--gold-100); color: var(--gold-600); border: 1px solid #e6d9ae;
+        padding: 1px 11px; border-radius: 999px; font-size: 13px;
+      }
+
+      /* การ์ดเป็นไทล์แบบหน้าจอแอป */
+      .cards-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .link-card {
+        border: 0; border-radius: 18px;
+        box-shadow: 0 2px 12px rgba(12,26,61,.09);
+      }
+      .link-card::before, .link-card::after { display: none; }
+      .link-card:hover { transform: none; box-shadow: 0 2px 12px rgba(12,26,61,.09); }
+      .link-card:active { transform: scale(.965); }
+      .card-link {
+        position: relative;
+        flex-direction: column; align-items: flex-start; justify-content: flex-start;
+        gap: 12px; padding: 16px 14px 14px; min-height: 128px;
+      }
+      .card-ico {
+        display: grid; place-items: center;
+        width: 46px; height: 46px; border-radius: 14px;
+        background: linear-gradient(135deg, #1d3d82, #0f2251);
+        color: var(--gold-300);
+        box-shadow: inset 0 0 0 1px rgba(200,164,77,.5);
+      }
+      .card-ico svg { width: 24px; height: 24px; }
+      .card-title { font-size: 15.5px; line-height: 1.35; min-height: 0; padding: 0; }
+      .card-go {
+        position: absolute; top: 14px; right: 12px;
+        width: 26px; height: 26px; border: 0; background: transparent; box-shadow: none;
+      }
+      .link-card:hover .card-go { background: transparent; box-shadow: none; }
+      .card-extra { padding: 0 14px 14px; margin-top: -2px; }
+      .card-admin-actions button { padding: 11px 4px; font-size: 13.5px; gap: 4px; }
+      .group-empty { grid-column: 1 / -1; }
+
+      /* แถบเมนูล่าง */
+      .tabbar { background: rgba(12,26,61,.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+      .footer .container { padding-top: 16px; font-size: 13px; }
+    }
+
     @keyframes toastIn  { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
     @keyframes toastOut { to { opacity: 0; transform: translateX(40px); } }
     @keyframes popIn    { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
@@ -648,6 +751,7 @@
 
   <!-- Loading -->
   <div id="loading-screen">
+    <img class="splash-logo" src="logo.png" alt="">
     <div class="spinner"></div>
     <p>กำลังโหลดข้อมูล…</p>
   </div>
@@ -790,11 +894,49 @@
     diamond:`<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z" fill="currentColor"/></svg>`,
     home:   `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></svg>`,
     ext:    `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>`,
+    refresh:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></svg>`,
     up:     `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>`,
     down:   `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`,
     plus:   `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
     folder: `<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>`,
   };
+
+  // ไอคอนเส้นสีเดียวสำหรับการ์ดบนมือถือ (เลือกจากคำในชื่อระบบ ไม่ใช่อิโมจิ)
+  const CI = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  const CARD_ICONS = {
+    award:    CI('<circle cx="12" cy="9" r="5"/><path d="m9 13.5-2 7 5-2.5 5 2.5-2-7"/>'),
+    home:     CI('<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/>'),
+    barcode:  CI('<path d="M4 6v12M7 6v12M11 6v12M14 6v12M18 6v12M20 6v12"/>'),
+    calendar: CI('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/>'),
+    car:      CI('<path d="M4 16v-4l2-5h12l2 5v4"/><path d="M3 12h18"/><path d="M6 16v3M18 16v3"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/>'),
+    book:     CI('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>'),
+    check:    CI('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/>'),
+    clip:     CI('<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="m9.5 14 2 2 3.5-4"/>'),
+    user:     CI('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/>'),
+    chart:    CI('<path d="M5 20V11M12 20V4M19 20v-6"/><path d="M3 20h18"/>'),
+    file:     CI('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),
+    grid:     CI('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>')
+  };
+  const ICON_RULES = [
+    ['award',    ['เกียรติบัตร', 'รางวัล']],
+    ['home',     ['เยี่ยมบ้าน']],
+    ['barcode',  ['บาร์โค้ด', 'รหัส']],
+    ['calendar', ['วันลา', 'ประชุม', 'ปฏิทิน']],
+    ['car',      ['รถยนต์', 'รถ']],
+    ['book',     ['ห้องสมุด', 'หนังสือเรียน']],
+    ['check',    ['เช็ค', 'ตรวจ', 'ใบประกอบ', 'หมดอายุ']],
+    ['clip',     ['ทดสอบ', 'แบบสอบถาม', 'แบบประเมิน', 'n-net']],
+    ['user',     ['พัฒนาตนเอง', 'บุคลากร']],
+    ['chart',    ['วิเคราะห์', 'รายงาน', 'สถิติ']],
+    ['file',     ['เอกสาร', 'เบิกจ่าย', 'ธุรการ', 'สารบรรณ', 'หนังสือ']]
+  ];
+  function cardIcon(title) {
+    const t = String(title || '').toLowerCase();
+    for (const [name, words] of ICON_RULES) {
+      if (words.some(w => t.indexOf(w) !== -1)) return CARD_ICONS[name];
+    }
+    return CARD_ICONS.grid;
+  }
 
   // ─────────────────────────────────────────
   //  Data Handler
@@ -881,9 +1023,9 @@
       String(a.name).localeCompare(String(b.name), 'th'));
   }
 
-  function groupHTML(titleHtml, items, tools) {
+  function groupHTML(titleHtml, items, tools, anchorId) {
     return `
-      <section class="group">
+      <section class="group"${anchorId ? ` id="${esc(anchorId)}"` : ''}>
         <div class="section-head">
           <h2>${titleHtml}</h2>
           <div class="section-meta">
@@ -921,16 +1063,26 @@
     }
 
     const ids = new Set(secs.map(x => String(x.id)));
-    const out = [];
+    const out = [], chips = [];
     secs.forEach((sec, i) => {
       const items = currentRecords.filter(r => String(r.section || '') === String(sec.id));
       if (!items.length && !isAdminMode) return;      // หน้าสาธารณะซ่อนหัวข้อที่ว่าง
-      out.push(groupHTML(esc(sec.name), items, isAdminMode ? sectionTools(sec, i, secs.length) : ''));
+      out.push(groupHTML(esc(sec.name), items, isAdminMode ? sectionTools(sec, i, secs.length) : '', 'g-' + sec.id));
+      chips.push({ id: 'g-' + sec.id, label: sec.name });
     });
     const loose = currentRecords.filter(r => !ids.has(String(r.section || '')));
-    if (loose.length) out.push(groupHTML('ระบบอื่นๆ', loose));
+    if (loose.length) {
+      out.push(groupHTML('ระบบอื่นๆ', loose, '', 'g-other'));
+      chips.push({ id: 'g-other', label: 'ระบบอื่นๆ' });
+    }
     if (!out.length) out.push(`<div class="cards-grid">${buildEmpty()}</div>`);
-    return out.join('');
+
+    // แถบหัวข้อให้แตะข้ามไปยังกลุ่ม (แสดงบนมือถือเท่านั้น)
+    const nav = chips.length > 1
+      ? `<nav class="chips" id="chips" aria-label="หัวข้อ">${chips.map(c =>
+          `<button type="button" class="chip" data-target="${esc(c.id)}">${esc(c.label)}</button>`).join('')}</nav>`
+      : '';
+    return nav + out.join('');
   }
 
   function buildTopbar() {
@@ -940,8 +1092,12 @@
         <div class="container topbar-inner">
           <div class="brand">
             <span class="emblem"><img src="logo.png" alt="ตราสัญลักษณ์ สกร."></span>
-            <span class="brand-name">${esc(CONFIG.main_title)} Management</span>
+            <span class="brand-text">
+              <span class="brand-name">${esc(CONFIG.main_title)} Management</span>
+              <span class="brand-sub">${esc(CONFIG.subtitle)}</span>
+            </span>
           </div>
+          <button type="button" id="refresh-btn" class="refresh-btn" aria-label="รีเฟรชข้อมูล">${ICON.refresh}</button>
           <div class="topbar-right">
             <span class="today">${esc(thaiToday())}</span>
             <button type="button" id="admin-toggle" class="menu-btn ${isAdminMode ? 'is-active' : ''}" aria-pressed="${isAdminMode}">
@@ -1068,6 +1224,7 @@
     return `
       <article class="link-card">
         <a class="card-link" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">
+          <span class="card-ico">${cardIcon(link.title)}</span>
           <span class="card-title">${esc(link.title)}</span>
           <span class="card-go">${ICON.arrow}</span>
         </a>
@@ -1122,7 +1279,40 @@
   // ─────────────────────────────────────────
   //  Event Binding
   // ─────────────────────────────────────────
+  function updateChipSpy() {
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    if (!chips.length) return;
+    let active = chips[0].dataset.target;
+    chips.forEach(c => {
+      const el = document.getElementById(c.dataset.target);
+      if (el && el.getBoundingClientRect().top <= 150) active = c.dataset.target;
+    });
+    chips.forEach(c => c.classList.toggle('is-active', c.dataset.target === active));
+    const a = document.querySelector('.chip.is-active');
+    const bar = document.getElementById('chips');
+    if (a && bar) bar.scrollLeft = Math.max(0, a.offsetLeft - 16);
+  }
+
+  let spyBusy = false;
+  window.addEventListener('scroll', () => {
+    if (spyBusy) return;
+    spyBusy = true;
+    requestAnimationFrame(() => { spyBusy = false; updateChipSpy(); });
+  }, { passive: true });
+
   function bindEvents() {
+    document.getElementById('refresh-btn')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      btn.classList.add('spin');
+      const r = await window.dataSdk.init(dataHandler);
+      if (r.isOk) { showToast('อัปเดตข้อมูลแล้ว ✓', 'success'); }
+      else { btn.classList.remove('spin'); showToast('รีเฟรชข้อมูลไม่สำเร็จ', 'error'); }
+    });
+    document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+      const el = document.getElementById(ch.dataset.target);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+    updateChipSpy();
     document.getElementById('tab-home')?.addEventListener('click', () => {
       if (isAdminMode) { isAdminMode = false; adminPin = ''; editingId = null; render(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
